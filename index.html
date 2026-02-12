@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi mamor ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap');
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fce4ec;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            flex-direction: column;
+            transition: background-color 1s;
+        }
+
+        /* --- VISTA DEL SOBRE --- */
+        #envelope-view {
+            text-align: center;
+            transition: opacity 0.8s, transform 0.8s;
+            position: absolute;
+            z-index: 10;
+        }
+
+        .envelope-wrapper {
+            background: #ff80ab;
+            width: 300px;
+            height: 200px;
+            position: relative;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        /* Efecto de tapa del sobre */
+        .envelope-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid #ff4081;
+            z-index: 11;
+        }
+
+        .heart {
+            background-color: #d50000;
+            display: inline-block;
+            height: 40px;
+            margin: 0;
+            position: relative;
+            transform: rotate(-45deg);
+            width: 40px;
+            z-index: 12;
+            animation: beat 1s infinite;
+        }
+
+        .heart:before, .heart:after {
+            content: "";
+            background-color: #d50000;
+            border-radius: 50%;
+            height: 40px;
+            position: absolute;
+            width: 40px;
+        }
+
+        .heart:before { top: -20px; left: 0; }
+        .heart:after { left: 20px; top: 0; }
+
+        @keyframes beat {
+            0% { transform: scale(1) rotate(-45deg); }
+            50% { transform: scale(1.1) rotate(-45deg); }
+            100% { transform: scale(1) rotate(-45deg); }
+        }
+
+        /* --- VISTA DE LA CARTA (Oculta al inicio) --- */
+        #letter-view {
+            display: none;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: opacity 1s, transform 1s;
+            background: white;
+            padding: 40px;
+            max-width: 600px;
+            width: 85%;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            z-index: 20;
+            border: 2px solid #ff80ab;
+            background-image: linear-gradient(white 95%, #ffc1e3 100%);
+        }
+
+        #letter-view h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d81b60;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        #letter-view p {
+            font-size: 1.1rem;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        /* --- VISTA FINAL SI DICE QUE SÍ --- */
+        #success-view {
+            display: none;
+            text-align: center;
+            z-index: 30;
+            animation: popIn 0.5s ease-out;
+        }
+
+        #success-view h1 {
+            color: #e91e63;
+            font-size: 2rem;
+            max-width: 600px;
+            line-height: 1.4;
+        }
+
+        #success-view img {
+            max-width: 300px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* --- BOTONES --- */
+        .controls {
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .btn-open { background-color: #ff4081; color: white; box-shadow: 0 5px 15px rgba(255, 64, 129, 0.4); }
+        .btn-throw { background-color: #90a4ae; color: white; }
+        .btn-accept { background-color: #4CAF50; color: white; box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4); }
+        .btn-reject { background-color: #ef5350; color: white; }
+
+        button:hover { transform: scale(1.1); }
+
+        /* --- VISTA BASURERO --- */
+        #trash-view {
+            display: none;
+            text-align: center;
+            z-index: 30;
+        }
+        #trash-view img {
+            max-width: 300px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="cancion.mp3" type="audio/mpeg">
+        Tu navegador no soporta el audio.
+    </audio>
+
+    <div id="envelope-view">
+        <div class="envelope-wrapper">
+            <div class="heart"></div>
+        </div>
+        <div class="controls">
+            <button class="btn-open" onclick="abrirCarta()">Abrir Carta 💌</button>
+            <button class="btn-throw" onclick="botarCarta()">Botar 🗑️</button>
+        </div>
+    </div>
+
+    <div id="letter-view">
+        <h1>Mi MAMORCITO PRECIOSO ❤️</h1>
+        <p>
+            Mamorcito, te amo mucho.<br><br>
+            Esta vez de verdad intenté hacerte una cartita a mano, pero no pude hacerla bien, así que decidí buscar cómo programar una porque es algo que entiendo mucho mejor que las manualidades. Tomé inspiración, pero todo fue esfuerzo que hice para entenderlo y mandártelo.
+            <br><br>
+            Fuera de eso, quiero ser tu 14 de febrero porque eres la mujer más importante de mi vida y no quiero pasar ningún 14 de febrero con otra persona que no seas tuuu.
+        </p>
+        
+        <div class="controls">
+            <button class="btn-accept" onclick="respuesta(true)">¡Sí, acepto! 😍</button>
+            <button class="btn-reject" onclick="respuesta(false)">No 💔</button>
+        </div>
+    </div>
+
+    <div id="success-view">
+        <h1>SABIA QUE DIRIAS QUE SI MAMORR, TE AMOOOO ❤️</h1>
+        <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExYWZiN2l1MzAybmRwNXd1MHBiaXc5aDcwaXRsaGg3aGtlbmx6NjJndSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/4yEGQrnB6wjazUETKR/giphy.gif" alt="Felicidad">
+    </div>
+
+    <div id="trash-view">
+        <h2>Me rompiste mi corazoncito... 💔</h2>
+        <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExaXFlaHVzMGYzd3gzaHZ6b3I2NGxzYTdrd2JoaTl0bTNjMjAyMGU5aCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/OzlmyoTC2n3aOTXGFi/giphy.gif" alt="Triste">
+        <br><br>
+        <button class="btn-open" onclick="location.reload()">Arrepentirse</button>
+    </div>
+
+    <script>
+        function abrirCarta() {
+            var audio = document.getElementById("bg-music");
+            audio.volume = 0.5;
+            audio.play().catch(function(error) {
+                console.log("Audio bloqueado por navegador");
+            });
+
+            const envelopeView = document.getElementById('envelope-view');
+            const letterView = document.getElementById('letter-view');
+
+            envelopeView.style.opacity = '0';
+            envelopeView.style.transform = 'scale(0)';
+
+            setTimeout(() => {
+                envelopeView.style.display = 'none';
+                letterView.style.display = 'block';
+                setTimeout(() => {
+                    letterView.style.opacity = '1';
+                    letterView.style.transform = 'scale(1)';
+                }, 50);
+            }, 800);
+        }
+
+        function botarCarta() {
+            // Oculta todo lo demás y muestra la basura
+            document.getElementById('envelope-view').style.display = 'none';
+            document.getElementById('letter-view').style.display = 'none';
+            document.getElementById('success-view').style.display = 'none';
+            document.getElementById('trash-view').style.display = 'block';
+        }
+
+        function respuesta(acepta) {
+            if (acepta) {
+                // Si dice que SI: Muestra pantalla de éxito
+                document.getElementById('letter-view').style.display = 'none';
+                document.getElementById('success-view').style.display = 'block';
+            } else {
+                // Si dice que NO: La manda al basurero igual que el botón "Botar"
+                botarCarta();
+            }
+        }
+    </script>
+
+</body>
+</html>
